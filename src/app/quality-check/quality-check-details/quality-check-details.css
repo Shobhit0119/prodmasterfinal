@@ -1,0 +1,46 @@
+.page .main-container {
+    width: 95%;
+    margin: 0 auto;
+    margin-top: 24px;
+}
+
+.details p {
+    margin: 8px 0;
+}
+
+#heading {
+    margin: 8px 0 16px 0;
+}
+
+/* Group rows into two-column layout */
+.details .detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.details .detail-row p {
+  flex: 1;
+}
+
+/* Defects section */
+.defects {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #ddd;
+}
+
+.defects h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #007ACC;
+  margin-bottom: 8px;
+}
+
+.defect-item {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}

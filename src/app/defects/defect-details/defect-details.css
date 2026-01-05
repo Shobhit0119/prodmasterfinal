@@ -1,0 +1,114 @@
+.page .main-container {
+    width: 95%;
+    margin: 0 auto;
+    margin-top: 24px;
+}
+
+.details p {
+    margin: 8px 0;
+}
+
+#heading {
+    margin: 8px 0 16px 0;
+}
+
+/* Page container */
+.page .main-container {
+  width: 95%;
+  margin: 24px auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Heading */
+#heading {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1e3251;
+  border-left: 4px solid #007ACC;
+  padding-left: 8px;
+  margin-bottom: 16px;
+}
+
+/* Details card */
+.details-card {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.05);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  margin-bottom: 12px;
+}
+
+.details-card p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.details-card strong {
+  color: #1e3251;
+}
+
+/* Status colors */
+.active {
+  color: #00A86B;
+  font-weight: 600;
+}
+.inactive {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+/* Defects */
+.defects {
+  margin-top: 16px;
+}
+.defects h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #007ACC;
+  margin-bottom: 8px;
+}
+.defect-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+/* Reschedule history */
+.reschedule-section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #007ACC;
+  margin-bottom: 12px;
+}
+.reschedule-card {
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Not found card */
+.card.not-found {
+  background: #fff3f3;
+  border: 1px solid #c0392b;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  color: #c0392b;
+  font-weight: 600;
+}

@@ -1,0 +1,32 @@
+<section class="page">
+  <div class="main-container">
+
+    <!-- Filter bar -->
+    <div class="features filter-bar">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search defects..."
+        [(ngModel)]="searchText"
+        (ngModelChange)="searchText.set($event)"
+      />
+
+      <select
+        class="search-select"
+        [(ngModel)]="searchBy"
+        (ngModelChange)="searchBy.set($event)"
+      >
+        <option value="all">All Fields</option>
+        <option value="quality_check_id">Inspection ID</option>
+        <option value="work_order_id">Work Order ID</option>
+        <option value="inspection_result">Inspection Result</option>
+        <option value="production_stage">Production Stage</option>
+        <option value="severity">Severity</option>
+      </select>
+    </div>
+
+    <!-- Defects table -->
+    <app-defect-list [defects]="filteredDefects()"></app-defect-list>
+
+  </div>
+</section>

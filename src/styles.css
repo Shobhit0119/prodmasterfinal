@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Deep Purple Palette */
+    --primary-purple: #6200EA;
+    --sidebar-bg-start: #240b36;
+    --sidebar-bg-end: #1a0629;
+
+    /* Neutral Backgrounds */
+    --bg-neutral: #f4f6fa;
+    --bg-white: #ffffff;
+
+    /* Text Colors */
+    --text-primary: #1F2937;
+    --text-secondary: #6B7280;
+    --text-on-purple: #F3F4F6;
+
+    /* Accents & Effects */
+    --accent-blue: #00c4ff;
+    --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --sidebar-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+}

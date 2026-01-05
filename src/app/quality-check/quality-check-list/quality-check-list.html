@@ -1,0 +1,19 @@
+<div class="main-container">
+
+  <h3 class="heading">Quality Check List</h3>
+
+  <app-table-component [dataSource]="qualityCheck"
+    [displayedColumns]="['quality_check_id', 'work_order_id', 'production_stage', 'severity', 'inspection_result', 'inspection_date', 'actions']"
+    [columnHeaders]="{
+      quality_check_id: 'Quality Check ID',
+      work_order_id: 'Work Order ID',
+      production_stage: 'Production Stage',
+      severity: 'Severity',
+      inspection_result: 'Inspection Result',
+      inspection_date: 'Inspection Date',
+      actions: 'Actions',
+    }" (detailsClicked)="goToDetails($event)" (editClicked)="goToEdit($event)"
+    [actionsConfig]="{ details: { enabled: true, tooltip: 'See full inspection details' }, activate: { enabled: false, tooltip: 'Activate this inspection' }, deactivate: { enabled: false, tooltip: 'Deactivate this inspection' }, edit: { enabled: true, tooltip: 'Modify inspection record' } }">
+  </app-table-component>
+
+</div>

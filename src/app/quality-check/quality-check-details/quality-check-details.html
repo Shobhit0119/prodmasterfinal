@@ -1,0 +1,61 @@
+<section class="page">
+  <div class="main-container">
+    <div *ngIf="qualityCheck; else notFound">
+      
+      <!-- Heading -->
+      <h2 id="heading">{{ qualityCheck!.quality_check_id }}</h2>
+
+      <!-- Details block -->
+      <div class="details">
+        <div class="detail-row">
+          <p><strong>Work Order Id:</strong> {{ qualityCheck.work_order_id }}</p>
+          <p><strong>Inspection Id:</strong> {{ qualityCheck.inspector_id }}</p>
+        </div>
+
+        <div class="detail-row">
+          <p><strong>Production Stage:</strong> {{ qualityCheck.production_stage }}</p>
+          <p><strong>Severity:</strong> {{ qualityCheck.severity }}</p>
+        </div>
+
+        <div class="detail-row">
+          <p><strong>Inspection Date:</strong> {{ qualityCheck.inspection_date }}</p>
+          <p><strong>Inspection Result:</strong> 
+            <span [ngClass]="{
+              'active': qualityCheck.inspection_result === 'PASS',
+              'inactive': qualityCheck.inspection_result === 'FAIL'
+            }">
+              {{ qualityCheck.inspection_result }}
+            </span>
+          </p>
+        </div>
+
+        <p><strong>Corrective Action:</strong> {{ qualityCheck.corrective_action }}</p>
+
+        <!-- Defects list -->
+        <div class="defects" *ngIf="qualityCheck.defects?.length">
+          <h4>Defects</h4>
+          <div *ngFor="let defect of qualityCheck.defects" class="defect-item">
+            <p><strong>Quantity:</strong> {{ defect.defect_quantity }}</p>
+            <p><strong>Type:</strong> {{ defect.defect_type }}</p>
+          </div>
+        </div>
+
+        <p><strong>Inspected Quantity:</strong> {{ qualityCheck.inspected_quantity }}</p>
+        <p><strong>Remarks:</strong> {{ qualityCheck.remarks }}</p>
+      </div>
+
+      <!-- Rescheduled -->
+      <div *ngIf="qualityCheck.rescheduled_from" class="details">
+        <p><strong>Rescheduled From:</strong> {{ qualityCheck.rescheduled_from }}</p>
+      </div>
+
+    </div>
+
+    <!-- Not found -->
+    <ng-template #notFound>
+      <div class="card not-found">
+        <p>Inspection not found</p>
+      </div>
+    </ng-template>
+  </div>
+</section>

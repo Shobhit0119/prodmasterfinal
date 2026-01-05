@@ -1,0 +1,52 @@
+
+<div class="dialog">
+  <!-- Header -->
+  <div class="header">
+    <h2 class="title">Select Product</h2>
+    <button mat-icon-button (click)="close()" aria-label="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search products</mat-label>
+      <input matInput (input)="onSearchChange($event)" placeholder="Type ID or name" />
+      <button mat-icon-button matSuffix (click)="clearSearch()" aria-label="Clear">
+        <mat-icon>clear</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+
+  <!-- Divider -->
+  <mat-divider></mat-divider>
+
+  <!-- Product list -->
+  <div class="list-wrap">
+    <!-- (Keep the improved list layout from before) -->
+    <mat-nav-list>
+      <a mat-list-item *ngFor="let p of visibleProducts()" (dblclick)="selectProduct(p)" (click)="$event.preventDefault()">
+        <div class="item">
+          <div class="info">
+            <div class="name">{{ p.name || '-' }}</div>
+            <div class="meta">
+              <span class="mono id">{{ p.productId }}</span>
+              <span class="chip" [class.active]="(p.state || '').toLowerCase() === 'active'">
+                {{ p.state || '-' }}
+              </span>
+            </div>
+          </div>
+          <div class="action">
+            <button mat-stroked-button color="primary" (click)="selectProduct(p)">Select</button>
+          </div>
+        </div>
+      </a>
+    </mat-nav-list>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <button mat-button (click)="close()">Cancel</button>
+  </div>
+</div>

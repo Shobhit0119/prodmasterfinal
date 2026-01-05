@@ -1,0 +1,21 @@
+<h3>Products List</h3>
+<app-table-component
+  [dataSource]="products"
+  [displayedColumns]="['productId', 'name', 'category', 'state', 'actions']"
+  [columnHeaders]="{
+    productId: 'Product ID',
+    name: 'Name',
+    category: 'Category',
+    state: 'State',
+    actions: 'Actions'
+  }"
+  [actionsConfig]="{
+    details:    { enabled: true, tooltip: 'See Product details' },
+    activate:   { enabled: true, tooltip: 'Activate this Product' },
+    deactivate: { enabled: true, tooltip: 'Deactivate this Product' },
+    edit:       { enabled: false, tooltip: 'Edit Product record' }
+  }"
+  (detailsClicked)="goToDetails($event)"
+  (activate)="setActive($event)"     
+  (deactivate)="setInactive($event)"
+></app-table-component>

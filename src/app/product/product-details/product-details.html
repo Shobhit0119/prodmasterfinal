@@ -1,0 +1,29 @@
+<section class="page">
+    <!-- <app-snackbar *ngIf="showSnackbar" [message]="snackbarMessage" [type]="snackbarType" [duration]="3000"
+            (closed)="showSnackbar = false">
+        </app-snackbar> -->
+        
+    <div class="main-container">
+
+        <div *ngIf="product; else notFound">
+
+            <h2 id="heading">{{ product!.name }}</h2>
+            <div class="details">
+                <p><strong>Category:</strong> {{ product.category }}</p>
+                <p><strong>Status:</strong> {{ product.state }}</p>
+            </div>
+
+            <app-button [text]="'BOM Details'" (click)="toggleBomDetails()"></app-button>
+            <div *ngIf="showBomDetails" class="bom-container"> 
+                <app-bom-details-component></app-bom-details-component>
+            </div>
+
+        </div>
+
+        <ng-template #notFound>
+            <div class="card not-found">
+                <p>Product not found</p>
+            </div>
+        </ng-template>
+    </div>
+</section>

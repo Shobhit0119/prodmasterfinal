@@ -1,0 +1,35 @@
+<div class="main-container">
+    <div class="dialog-container">
+        <form (ngSubmit)="saveAdd()" #addForm="ngForm" class="form">
+            <h3>Add Product</h3>
+
+            <label>
+                Name:
+                <input [(ngModel)]="model.name" name="name" required />
+            </label>
+
+            <label>
+                Category:
+                <input [(ngModel)]="model.category" name="category" required />
+            </label>
+
+            <label>
+                BOM Version:
+                <input type="number" [(ngModel)]="model.bomVersion" name="bomVersion" min="0" required />
+            </label>
+
+            <label>
+                State:
+                <select [(ngModel)]="model.state" name="state">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </label>
+
+            <div class="buttons">
+                <button type="submit" [disabled]="!addForm.form.valid">Save</button>
+                <button type="button" (click)="cancelAdd()">Cancel</button>
+            </div>
+        </form> 
+    </div>
+</div>

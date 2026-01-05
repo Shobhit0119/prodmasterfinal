@@ -1,0 +1,27 @@
+<section class="page">
+    <!-- snackbar for message -->
+
+    <div class="main-container">
+        <div class="features">
+            <app-button [text]="'Schedule Inspection'" (click)="addInspection()"></app-button>
+
+            <input type="text" [(ngModel)]="searchText" (ngModelChange)="searchText.set($event)" placeholder="Search quality check..."/> <select
+                [(ngModel)]="searchBy" (ngModelChange)="searchBy.set($event)">
+                <option value="all">All Fields</option>
+                <option value="quality_check_id">Inspection ID</option>
+                <option value="work_order_id">Work Order ID</option>
+                <option value="inspection_result">Inspection Result</option>
+                <option value="production_stage">Production Stage</option>
+                <option value="severity">Severity</option>
+            </select>
+        </div>
+        <!-- search inspection -->
+        <!-- add inspection -->
+        <!-- edit inspection -->
+        <!-- show list of inspection -->
+
+        <app-quality-check-list [qualityCheck]="filteredInspections()"></app-quality-check-list>
+
+
+    </div>
+</section>

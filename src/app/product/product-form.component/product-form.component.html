@@ -1,0 +1,79 @@
+
+<form class="form" (ngSubmit)="onSave()">
+  <!-- Product fields -->
+  <div class="row">
+    <label>Name</label>
+    <input [(ngModel)]="model.name" name="name" required />
+  </div>
+
+  <div class="row">
+    <label>Category</label>
+    <input [(ngModel)]="model.category" name="category" required />
+  </div>
+
+  <div class="row">
+    <label>State</label>
+    <select [(ngModel)]="model.state" name="state">
+      @for (state of ['Active', 'Inactive']; track state) {
+        <option [value]="state">{{ state }}</option>
+      }
+    </select>
+  </div>
+
+  <!-- Raw materials search -->
+  <div class="row">
+    <label>Search Materials</label>
+    <input
+      [ngModel]="searchTerm()"
+      (ngModelChange)="searchTerm.set($event)"
+      name="materialSearch"
+      placeholder="Type to filter..."
+    />
+  </div>
+
+  <!-- ONE multi-select bound to array-of-IDs -->
+  <div class="row">
+    <label>Raw Materials (multi-select)</label>
+    <select
+      multiple
+      [ngModel]="selectedMaterialIds()"
+      (ngModelChange)="onSelectChange($event)"
+      name="rawMaterials"
+      [ngModelOptions]="{ standalone: true }"
+      size="8"
+    >
+      @if (filteredMaterials().length) {
+        @for (m of filteredMaterials(); track m.rawMId) {
+          <!-- VALUE is ID (string), LABEL is name -->
+          <option [value]="m.rawMId">{{ m.rawMName }}</option>
+        }
+      } @else {
+        <option disabled>No materials available</option>
+      }
+    </select>
+    <small>Tip: Hold Ctrl/Cmd to select multiple items</small>
+  </div>
+
+  <!-- Show selected chips/list with ability to deselect -->
+  <div class="row selected-list">
+    <label>Selected Materials:</label>
+    <div class="chips">
+      @if (selectedMaterialIds().length) {
+        @for (id of selectedMaterialIds(); track id) {
+          <span class="chip">
+            {{ materialNameById(id) }}
+            <button type="button" class="chip__remove" (click)="removeMaterial(id)" aria-label="Remove">×</button>
+          </span>
+        }
+      } @else {
+        <span class="chip chip--empty">None selected</span>
+      }
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="actions">
+    <button type="submit">Save</button>
+    <button type="button" (click)="onCancel()">Cancel</button>
+  </div>
+</form>

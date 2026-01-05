@@ -1,0 +1,38 @@
+<section class="page">
+  <div class="main-container">
+    <h3>Defects List</h3>
+    <!-- Defects table -->
+    <app-table-component
+      [dataSource]="defects"
+      [displayedColumns]="[
+        'quality_check_id',
+        'work_order_id',
+        'production_stage',
+        'severity',
+        'inspection_result',
+        'inspection_date',
+        'reschedule_status',
+        'actions'
+      ]"
+      [columnHeaders]="{
+        quality_check_id: 'Quality Check ID',
+        work_order_id: 'Work Order ID',
+        production_stage: 'Production Stage',
+        severity: 'Severity',
+        inspection_result: 'Inspection Result',
+        inspection_date: 'Inspection Date',
+        reschedule_status: 'Reschedule Status',
+        actions: 'Actions'
+      }"
+      (detailsClicked)="goToDetails($event)"
+      (editClicked)="goToReschedule($event)"
+      [actionsConfig]="{
+        details: { enabled: true, tooltip: 'See full inspection details' },
+        activate: { enabled: false },
+        deactivate: { enabled: false },
+        edit: { enabled: true, tooltip: 'Reschedule inspection' }
+      }"
+    ></app-table-component>
+
+  </div>
+</section>

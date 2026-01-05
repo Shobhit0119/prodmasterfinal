@@ -1,0 +1,35 @@
+<div class="toolbar">
+  <div class="top-container">
+
+    <input type="text" [value]="searchQuery" (input)="onQueryInput($event)" placeholder="Search products..." />
+
+    <select [value]="searchMode" (change)="onModeChange($event)">
+      <option value="all">All</option>
+      <option value="id">ID</option>
+      <option value="name">Name</option>
+      <option value="category">Category</option>
+    </select>
+
+    <label>
+      <input type="checkbox" [checked]="showInactive" (change)="onShowInactiveChange($event)" />
+      Show inactive
+    </label>
+
+    <!-- <button (click)="onClear()">Clear</button> -->
+    <!-- <app-button (click)="onAdd()">Add Product</app-button> -->
+    <app-button text="Clear" (click)="onClear()"></app-button>
+    <app-button text="Add Product" (click)="onAdd()"></app-button>
+
+  </div>
+
+  <!-- Suggestions dropdown -->
+  <div class="bottom-container">
+    @if (suggestions.length && searchQuery) {
+    <ul>
+      @for (s of suggestions; track s.productId) {
+      <li>{{ s.name }} ({{ s.productId }})</li>
+      }
+    </ul>
+    }
+  </div>
+</div>

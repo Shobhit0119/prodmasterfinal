@@ -1,0 +1,71 @@
+<div>
+<h2>Edit</h2>
+<form [formGroup]="form" class="inspection-form">
+
+  <div class="form-row">
+    <label>Production Stage</label>
+    <input type="text" formControlName="production_stage">
+  </div>
+
+  <div class="form-row">
+    <label>Inspected Quantity</label>
+    <input type="number" formControlName="inspected_quantity">
+  </div>
+
+  <div class="form-row">
+    <label>Defect Quantity</label>
+    <input type="number" formControlName="defect_quantity">
+  </div>
+
+  <div class="form-row">
+    <label>Defect Type</label>
+    <select formControlName="defect_type">
+      <option value="Scratch">Scratch</option>
+      <option value="Crack">Crack</option>
+      <option value="Dimension">Dimension</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label>Severity</label>
+    <select formControlName="severity">
+      <option value="MINOR">MINOR</option>
+      <option value="MAJOR">MAJOR</option>
+      <option value="CRITICAL">CRITICAL</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label>Inspection Result</label>
+    <select formControlName="inspection_result">
+      <option value="PASS">PASS</option>
+      <option value="FAIL">FAIL</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label>Corrective Action</label>
+    <input type="text" formControlName="corrective_action">
+  </div>
+
+  <div class="form-row">
+    <label>Inspector ID</label>
+    <input type="text" formControlName="inspector_id">
+  </div>
+
+  <div class="form-row">
+    <label>Inspection Date</label>
+    <input type="date" formControlName="inspection_date">
+  </div>
+
+  <div class="form-row">
+    <label>Remarks</label>
+    <textarea rows="3" formControlName="remarks"></textarea>
+  </div>
+
+  <div class="form-actions">
+    <button type="button" (click)="cancel()">Cancel</button>
+    <button type="button" (click)="save()" [disabled]="form.invalid">Save</button>
+  </div>
+</form>
+</div>

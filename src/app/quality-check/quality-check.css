@@ -1,0 +1,105 @@
+/* Main container */
+.page .main-container {
+
+  margin: 24px auto 0;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Features toolbar */
+.page .main-container .features {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.05);
+}
+
+/* Buttons inside features */
+.page .main-container .features app-button ::ng-deep button {
+  background: #007ACC;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.page .main-container .features app-button ::ng-deep button:hover {
+  background: #00C4FF;
+  transform: scale(1.05);
+}
+
+/* Quality check list container */
+.page .main-container app-quality-check-list {
+  flex: 1;
+  background: #fafafa;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+ input[type="text"] {
+  flex: 0 0 260px; /* fixed width but flexible in row */
+  padding: 0.5rem 0.75rem;
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid #1e3251;
+  background: #fff;
+  color: #1a1a1a;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+ input[type="text"]:focus {
+  border-color: #007ACC;
+  box-shadow: 0 0 6px rgba(0, 122, 204, 0.4);
+  outline: none;
+}
+
+/* Select dropdown */
+/* Dropdown (Select) */
+ select {
+  flex: 0 0 140px;              /* fixed width */
+  height: 40px;
+  border-radius: 6px;
+  border: 1px solid #1e3251;    /* dark navy border */
+  background: #fff;             /* clean background */
+  color: #1a1a1a;               /* text color */
+  padding: 0 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  appearance: none;            
+  background-position: left center;
+}
+
+/* Hover effect */
+ select:hover {
+  border-color: #007ACC;
+  box-shadow: 0 0 6px rgba(0, 122, 204, 0.4);
+}
+
+/* Focus effect */
+ select:focus {
+  outline: none;
+  border-color: #00C4FF;
+  box-shadow: 0 0 8px rgba(0, 196, 255, 0.5);
+}
+
+/* Dropdown options */
+ select option {
+  background: #ffffff;
+  color: #1a1a1a;
+  padding: 8px;
+}

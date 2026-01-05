@@ -1,0 +1,134 @@
+<div>
+    <!-- snackbar -->
+    <!-- <app-snackbar *ngIf="showSnackbar" [message]="snackbarMessage" [type]="snackbarType" [duration]="3000" (closed)="showSnackbar = false">
+    </app-snackbar> -->
+
+    <!--Search Box  -->
+    <!-- <label>
+        Search:
+        <input type="text" [value]="[searchQuery()]" (input)="onQueryInput($event)"
+            placeholder="Type ID or Name or Category" style="min-width:240px;" />
+    </label> -->
+    <section class="page">
+        <app-snackbar *ngIf="showSnackbar" [message]="snackbarMessage" [type]="snackbarType" [duration]="3000"
+            (closed)="showSnackbar = false">
+        </app-snackbar>
+        <div class="main-container">
+            <!-- Toolbar: search, mode, clear, add button -->
+            <!-- Always rendered (no condition needed), so no @if here -->
+            <app-product-toolbar [searchQuery]="store.searchQuery()" [searchMode]="store.searchMode()"
+                
+                (searchQueryChange)="store.setSearchQuery($event)" (searchModeChange)="store.setSearchMode($event)"
+                (showInactiveChange)="store.setShowInactive($event)" (clear)="store.setSearchQuery('')"
+                (addClick)="store.startAdd()">
+            </app-product-toolbar>
+
+            <!-- Add product form
+            @if (store.showAddForm()) {
+            <app-product-form (save)="onSave($event)" (cancel)="onCancel()">
+            </app-product-form>
+            } -->
+
+            
+
+            <!-- Product list -->
+            <!-- If you simply render the list component, no condition is necessary -->
+            <app-product-list [products]="store.visibleProducts()" (activate)="onActivate($event)"
+                (deactivate)="onDeactivate($event)">
+            </app-product-list>
+        </div>
+    </section>
+</div>
+
+    <!-- Add Product -->
+    <!-- <button (click)="startAdd()">Add Product</button>
+    <button (click)="handleDialogOpen()">Add Product</button>
+
+    <app-dialog *ngIf="isDialogOpen" [model]="addModel" (save)="handleSave($event)" (cancel)="handleCancel()">
+    </app-dialog> -->
+
+    <!-- Checkbox to include inactive products in the view -->
+    <!-- <label style="user-select:none;"> -->
+
+
+        <!-- event.target.checkbox is boolean -->
+        <!-- Checkbox for inactive product display -->
+        <!-- <input type="checkbox" (change)="showInactive.set($event.target.checked)" />
+        Show inactive products
+    </label> -->
+        <!-- </div> -->
+        <!-- <br> -->
+        <!-- <hr> -->
+
+        <!-- Show add product form -->
+        <!-- @if (showAddForm()) {
+<form (ngSubmit)="saveAdd()" #addForm="ngForm" style="margin:12px 0; padding:12px; border:1px solid #ccc;">
+    <h3>Add Product</h3>
+
+    <label>
+        Name:
+        <input [(ngModel)]="addModel.name" name="name" required />
+    </label>
+
+    <label>
+        Category:
+        <input [(ngModel)]="addModel.category" name="category" required />
+    </label>
+
+    <label>
+        BOM Version:
+        <input type="number" [(ngModel)]="addModel.bomVersion" name="bomVersion" min="0" required />
+    </label>
+
+    <label>
+        State:
+        <select [(ngModel)]="addModel.state" name="state">
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+        </select>
+    </label>
+
+    <div style="margin-top:8px;">
+        <button type="submit" [disabled]="!addForm.form.valid">Save</button>
+        <button type="button" (click)="cancelAdd()">Cancel</button>
+    </div>
+</form>
+} -->
+
+
+        <!-- visible products table -->
+        <!-- <table border="1" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>BOM Version</th>
+            <th>State</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (p of visibleProducts(); track p.productId) {
+        <tr>
+            <td>{{ p.productId }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.category }}</td>
+            <td>{{ p.bomVersion }}</td>
+
+
+            <td style="white-space:nowrap;">]
+                @if (p.state === 'Active') {
+                <button (click)="setInactive(p.productId,p.name)">{{ p.state }}</button>
+                } @else {
+                <button (click)="setActive(p.productId,p.name)">{{ p.state }}</button>
+                }
+            </td>
+
+        </tr>
+        }
+        @empty {
+        <tr>
+            <td colspan="5" style="text-align: center;">No products available</td>
+        </tr>
+        }
+    </tbody> -->

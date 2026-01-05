@@ -1,0 +1,21 @@
+<div class="main-container" [class.collapsed]="isCollapsed">
+    <div id="logo">
+        <div class="logo-area">
+            <h2 *ngIf="!isCollapsed" class="logo">Prodmaster</h2>
+            <small *ngIf="!isCollapsed" class="designation">{{ designation() }}</small>
+        </div>
+        <button class="toggle-btn" (click)="toggleSidebar()">
+            <mat-icon>{{ isCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+        </button>
+    </div>
+
+    <div id="navbarItems" routerLinkActive="active-container">
+        <!-- Using a loop over the signal -->
+        <a *ngFor="let item of sidenavbarItems()" id="sidenavbarlink" [routerLink]="item.link" routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: false }" [matTooltip]="isCollapsed ? item.heading : null"
+            matTooltipPosition="right">
+            <mat-icon id="icon">{{ item.icon }}</mat-icon>
+            <span class="link-text">{{ item.heading }}</span>
+        </a>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<!-- app.component.html -->
+<ng-container *ngIf="isDashboard; else authLayout">
+    <div class="main-container">
+        <!-- Sidebar only if authenticated -->
+        <app-sidenavbar></app-sidenavbar>
+
+        <!-- Right container -->
+        <div class="right-container">
+            <!-- Top bar with heading and profile -->
+            <div class="heading">
+                <span style="flex: 1">{{ currentHeading }}</span>
+                <app-profile-dropdown></app-profile-dropdown>
+            </div>
+
+            <div class="child-container">
+                <router-outlet></router-outlet>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+<ng-template #authLayout>
+    <router-outlet></router-outlet>
+</ng-template>

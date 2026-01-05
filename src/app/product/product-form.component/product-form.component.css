@@ -1,0 +1,5 @@
+
+.form { display: grid; gap: .6rem; border: 1px solid #eee; padding: .8rem; border-radius: 6px; }
+.row { display: grid; gap: .3rem; }
+.actions { display: flex; gap: .5rem; justify-content: flex-end; }
+.hint { color: #777; font-size: .85rem; }

@@ -1,0 +1,66 @@
+
+<!-- edit-bom-dialog-component.html -->
+<div class="dialog-root">
+  <header class="dialog-header">
+    <h2>Edit BOM Materials</h2>
+    <p class="subtitle">Add or remove raw materials for: <code>{{ data.bom.bomId }}</code></p>
+  </header>
+
+  <!-- Sticky: Current materials (removable) -->
+  <section class="current-materials card">
+    <h3>Current Materials</h3>
+
+    <div *ngIf="selectedMaterials.size; else noneSelected">
+      <ul class="chips">
+        <li *ngFor="let id of selectedMaterials">
+          <span class="chip">
+            <code class="code-id">{{ id }}</code>
+            <button type="button" class="icon-btn" aria-label="Remove material" (click)="removeMaterial(id)">
+              ✕
+            </button>
+          </span>
+        </li>
+      </ul>
+    </div>
+
+    <ng-template #noneSelected>
+      <p class="muted">No materials selected.</p>
+    </ng-template>
+  </section>
+
+  <!-- Search + reactive list from service -->
+  <section class="search-add card">
+    <h3>Add / Remove Materials</h3>
+
+    <div class="search-row">
+      <input
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
+        type="text"
+        class="search-input"
+        placeholder="Search raw materials by name"
+        aria-label="Search raw materials by name"
+      />
+    </div>
+
+    <ul class="material-list">
+      <li *ngFor="let m of filteredMaterials(); trackBy: trackById" class="material-item">
+        <label class="material-line">
+          <input
+            type="checkbox"
+            [checked]="selectedMaterials.has(m.rawMId)"
+            (change)="toggleMaterial(m.rawMId)"
+          />
+          <span class="material-name">{{ m.rawMName }}</span>
+          <span class="material-meta">({{ m.uom }})</span>
+          <code class="code-id">{{ m.rawMId }}</code>
+        </label>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Actions -->
+  <footer class="actions">
+    <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    <button type="button" class="btn btn-primary" (click)="save()">Save Changes</button>
+   </footer>

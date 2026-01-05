@@ -1,0 +1,65 @@
+
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+  <!-- Dynamic column rendering -->
+  <ng-container *ngFor="let column of displayedColumns" [matColumnDef]="column">
+    <th mat-header-cell *matHeaderCellDef>
+      {{ columnHeaders[column] || column }}
+    </th>
+
+    <td mat-cell *matCellDef="let element">
+      <!-- Special case for actions column -->
+      <ng-container *ngIf="column === 'actions'; else normalCell">
+        <!-- Details -->
+        <button
+          *ngIf="actionsConfig.details?.enabled"
+          mat-icon-button color="primary"
+          (click)="details(element)"
+          [matTooltip]="actionsConfig.details?.tooltip || 'View Details'">
+          <mat-icon>info</mat-icon>
+        </button>
+
+        <!-- Activate (only when Inactive) -->
+        <button
+          *ngIf="actionsConfig.activate?.enabled && element.state === 'Inactive'"
+          mat-icon-button color="accent"
+          (click)="setActive(element)"
+          [matTooltip]="actionsConfig.activate?.tooltip || 'Set Active'">
+          <mat-icon>check_circle</mat-icon>
+        </button>
+
+        <!-- Deactivate (only when Active) -->
+        <button
+          *ngIf="actionsConfig.deactivate?.enabled && element.state !== 'Inactive'"
+          mat-icon-button color="warn"
+          (click)="setInactive(element)"
+          [matTooltip]="actionsConfig.deactivate?.tooltip || 'Set Inactive'">
+          <mat-icon>cancel</mat-icon>
+        </button>
+
+        <!-- Edit -->
+        <button
+          *ngIf="actionsConfig.edit?.enabled"
+          mat-icon-button color="accent"
+          (click)="edit(element)"
+          [matTooltip]="actionsConfig.edit?.tooltip || 'Edit Inspection'">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </ng-container>
+
+      <ng-template #normalCell>
+        <!-- Optional: special styling for 'state' column -->
+        <span *ngIf="column === 'state'; else plain">
+          <b [class.inactive]="(element.state || '').trim().toLowerCase() === 'inactive'">
+            {{ element.state }}
+          </b>
+        </span>
+        <ng-template #plain>
+          {{ element[column] }}
+        </ng-template>
+      </ng-template>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+</table>

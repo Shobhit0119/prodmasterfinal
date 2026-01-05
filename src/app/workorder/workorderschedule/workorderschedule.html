@@ -1,0 +1,158 @@
+
+<mat-toolbar color="primary" class="toolbar">
+  <button mat-button [routerLink]="['/workorders']">
+    <mat-icon>arrow_back</mat-icon>&nbsp;Back
+  </button>
+  <span>Schedule Work Order</span>
+  <span class="spacer"></span>
+</mat-toolbar>
+<div class="snackbar">
+<!-- Snackbar outlet -->
+<app-snackbar
+  *ngIf="snackbarOpen()"
+  [message]="snackbarMessage()"
+  [type]="snackbarType()"
+  [duration]="3000"
+  (closed)="onSnackbarClosed()">
+</app-snackbar>
+</div>
+<mat-card class="form-card">
+  <form [formGroup]="woForm" (ngSubmit)="scheduleWorkOrder()" class="grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Planned start</mat-label>
+      <input matInput type="date" [formControl]="woForm.controls.plannedStart" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Planned end</mat-label>
+      <input matInput type="date" [formControl]="woForm.controls.plannedEnd" required />
+    </mat-form-field>
+
+    <!-- Machines -->
+    <div class="card">
+      <h3>Required Machines</h3>
+      <div class="list">
+        <div class="row" *ngFor="let group of reqMachinesArray.controls; let i = index" [formGroup]="group">
+          <mat-form-field appearance="outline" class="grow">
+            <mat-label>Machine type</mat-label>
+            <mat-select formControlName="typeId" placeholder="Select machine type" required>
+              <mat-option *ngFor="let m of machineTypes()" [value]="m.machineTypeId">
+                {{ m.name }} • Total: {{ m.totalUnits }} • Available: {{ m.availableUnits }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="qty">
+            <mat-label>Units</mat-label>
+            <input matInput type="number" formControlName="count" min="0" placeholder="0" required />
+          </mat-form-field>
+
+          <button type="button" mat-button color="primary" class="remove"
+                  (click)="removeMachineRequirementRow(i)"
+                  [disabled]="reqMachinesArray.length === 1">
+            Remove
+          </button>
+        </div>
+      </div>
+      <button type="button" mat-stroked-button (click)="addMachineRequirementRow()">
+        + Add Machine
+      </button>
+    </div>
+
+    <!-- Labor -->
+    <div class="card">
+      <h3>Required Labor</h3>
+      <div class="list">
+        <div class="row" *ngFor="let group of reqLaborArray.controls; let i = index" [formGroup]="group">
+          <mat-form-field appearance="outline" class="grow">
+            <mat-label>Labor type</mat-label>
+            <mat-select formControlName="typeId" placeholder="Select labor type" required>
+              <mat-option *ngFor="let l of laborTypes()" [value]="l.laborTypeId">
+                {{ l.name }} • Total: {{ l.totalWorkers }} • Available: {{ l.availableWorkers }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="qty">
+            <mat-label>Workers</mat-label>
+            <input matInput type="number" formControlName="count" min="0" placeholder="0" required />
+          </mat-form-field>
+
+          <button type="button" mat-button color="primary" class="remove"
+                  (click)="removeLaborRequirementRow(i)"
+                  [disabled]="reqLaborArray.length === 1">
+            Remove
+          </button>
+        </div>
+      </div>
+      <button type="button" mat-stroked-button (click)="addLaborRequirementRow()">
+        + Add Labor
+      </button>
+    </div>
+
+    <!-- Items -->
+    
+<!-- Items -->
+<div class="card items">
+  <h3>Items</h3>
+
+  <div class="item-row"
+       *ngFor="let group of itemsArray.controls; let i = index"
+       [formGroup]="group">
+
+    <!-- Product selector (readonly input + select button) -->
+    <div class="inline product-select">
+      <mat-form-field appearance="outline" class="grow">
+        <mat-label>Product</mat-label>
+        <input matInput [value]="group.get('productId')?.value"
+               placeholder="Select product"
+               readonly />
+      </mat-form-field>
+
+      <button mat-stroked-button type="button" (click)="openProductDialog(i)" class="select-btn">
+        <mat-icon>search</mat-icon>&nbsp;Select
+      </button>
+    </div>
+
+    <!-- Quantity field -->
+    <mat-form-field appearance="outline" class="qty">
+      <mat-label>Quantity</mat-label>
+      <input matInput type="number" formControlName="quantity" min="1" required />
+      <mat-error *ngIf="group.get('quantity')?.hasError('min')">
+        Quantity must be at least 1
+      </mat-error>
+      <mat-error *ngIf="group.get('quantity')?.hasError('required')">
+        Quantity is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- Remove row -->
+    <button
+      type="button"
+      mat-button
+      color="primary"
+      class="remove"
+      (click)="removeItemRow(i)"
+      [disabled]="itemsArray.length === 1">
+      Remove
+    </button>
+  </div>
+
+  <div class="items-actions">
+    <button type="button" mat-stroked-button (click)="addItemRow()">
+      + Add Item
+    </button>
+  </div>
+</div>
+
+
+    <div class="actions">
+      <button type="button" mat-button [routerLink]="['/workorders']">
+        Cancel
+      </button>
+      <button type="submit" mat-raised-button color="primary" [disabled]="woForm.invalid">
+        Schedule Work Order
+      </button>
+    </div>
+  </form>
+</mat-card>

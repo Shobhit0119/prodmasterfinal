@@ -1,0 +1,40 @@
+<section class="page">
+
+  <div class="main-container">
+    <div class="settings-container">
+
+      <!-- Add new product category -->
+      <div class="form-row">
+        <label>New Product Category</label>
+        <input [(ngModel)]="newCategoryName" placeholder="Enter product category">
+        <button (click)="addCategory()">Add Category</button>
+      </div>
+
+      <!-- Category selection -->
+      <div class="form-row">
+        <label>Select Product Category</label>
+        <select [(ngModel)]="selectedCategory">
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Add new stage -->
+      <div class="form-row" *ngIf="selectedCategory">
+        <label>New Stage for {{ selectedCategory }}</label>
+        <input [(ngModel)]="newStageName" placeholder="Enter stage name">
+        <button (click)="addStage()">Add Stage</button>
+      </div>
+
+      <!-- Stage list -->
+      <h3 *ngIf="selectedCategory">Stages for {{ selectedCategory }}</h3>
+      <ul>
+        <li *ngFor="let stage of stagesForCategory(selectedCategory); let i = index">
+          {{ i+1 }}. {{ stage.name }}
+          <button (click)="removeStage(stage.id)">Remove</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

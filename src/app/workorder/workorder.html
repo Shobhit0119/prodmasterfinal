@@ -1,0 +1,110 @@
+
+<div>
+  <mat-toolbar color="primary" class="toolbar">
+    <span class="spacer"></span>
+    <button mat-raised-button color="accent" [routerLink]="['/workorders/schedule']">
+      <mat-icon>add_circle</mat-icon>&nbsp;Schedule Work Order
+    </button>
+  </mat-toolbar>
+
+  <section class="page">
+    <div class="main-container">
+      <!-- Fixed-position snackbar wrapper (bottom-center, single line) -->
+      <div class="snackbar" *ngIf="snackbarOpen()">
+        <app-snackbar
+          [message]="snackbarMessage()"
+          [type]="snackbarType()"
+          [duration]="3000"
+          (closed)="onSnackbarClosed()"
+        ></app-snackbar>
+      </div>
+
+      <mat-card class="wo-card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>WO ID</th>
+                <th>Status</th>
+                <th>Planned</th>
+                <th>Actual</th>
+                <th>Created</th>
+                <th>Last Updated</th>
+                <th>Items</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let wo of workOrders()">
+                <td>{{ wo.workOrderId }}</td>
+                <td>{{ wo.status }}</td>
+                <td>{{ wo.plannedStart }} → {{ wo.plannedEnd }}</td>
+                <td>{{ wo.actualStart || '-' }} → {{ wo.actualEnd || '-' }}</td>
+
+                <!-- New fields (formatted with date pipe) -->
+                <td>{{ wo.createdAt | date:'medium' }}</td>
+                <td>{{ wo.updatedAt | date:'medium' }}</td>
+
+                <td>
+                  <ul>
+                    <li *ngFor="let it of wo.items">
+                      {{ productNamesByWO().get(wo.workOrderId)?.get(it.productId) }} • Qty: {{ it.quantity }}
+                    </li>
+                  </ul>
+                </td>
+
+                <!-- Actions column now vertical -->
+                <td class="actions">
+                  <!-- Planned -->
+                  <ng-container *ngIf="wo.status === 'Planned'">
+                    <button mat-stroked-button color="primary" (click)="start(wo.workOrderId)">
+                      <mat-icon>play_arrow</mat-icon>
+                      <span>Start</span>
+                    </button>
+                    <button mat-button color="warn" (click)="cancel(wo.workOrderId)">
+                      <mat-icon>cancel</mat-icon>
+                      <span>Cancel</span>
+                    </button>
+                  </ng-container>
+
+                  <!-- InProgress -->
+                  <ng-container *ngIf="wo.status === 'InProgress'">
+                    <button mat-stroked-button (click)="pause(wo.workOrderId)">
+                      <mat-icon>pause</mat-icon>
+                      <span>Pause</span>
+                    </button>
+                    <button mat-stroked-button color="primary" (click)="complete(wo.workOrderId)">
+                      <mat-icon>check_circle</mat-icon>
+                      <span>Complete</span>
+                    </button>
+                    <button mat-button color="warn" (click)="cancel(wo.workOrderId)">
+                      <mat-icon>cancel</mat-icon>
+                      <span>Cancel</span>
+                    </button>
+                  </ng-container>
+
+                  <!-- Paused -->
+                  <ng-container *ngIf="wo.status === 'Paused'">
+                    <button mat-stroked-button color="primary" (click)="resume(wo.workOrderId)">
+                      <mat-icon>play_arrow</mat-icon>
+                      <span>Resume</span>
+                    </button>
+                    <button mat-button color="warn" (click)="cancel(wo.workOrderId)">
+                      <mat-icon>cancel</mat-icon>
+                      <span>Cancel</span>
+                    </button>
+                  </ng-container>
+
+                  <!-- Completed / Cancelled -->
+                  <ng-container *ngIf="wo.status === 'Completed' || wo.status === 'Cancelled'">
+                    <span class="muted">No actions</span>
+                  </ng-container>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </mat-card>
+    </div>
+  </section>
+</div>

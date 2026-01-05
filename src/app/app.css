@@ -1,0 +1,61 @@
+.main-container {
+  min-width: 100vw;
+  min-height: 100vh;
+  background-color: var(--bg-neutral);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.main-container .right-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-height: 100vh;
+  background: var(--bg-neutral);
+  /* Removed inner shadow for flatter look */
+}
+
+.main-container .heading {
+  background: transparent;
+  padding: 16px 24px;
+  color: var(--text-primary);
+  height: auto;
+  min-height: 60px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Child container / Content Area */
+.right-container .child-container {
+  flex: 1;
+  padding: 40px;
+  background-color: var(--bg-neutral);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Scrollbar Styling */
+.right-container .child-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.right-container .child-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.right-container .child-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.right-container .child-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

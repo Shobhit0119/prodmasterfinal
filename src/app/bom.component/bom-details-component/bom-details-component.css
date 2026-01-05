@@ -1,0 +1,158 @@
+/* BOM Details Container */
+section {
+  margin-bottom: 32px;
+}
+
+h2{
+    margin: 12px 0;
+}
+
+section h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #1e3251;
+  border-left: 4px solid #007ACC;
+  padding-left: 8px;
+}
+
+.bom-block {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bom-block:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-left: 4px solid #007ACC;
+}
+
+.bom-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.bom-header strong {
+  color: #1e3251;
+}
+
+.edit-btn {
+  background: #007ACC;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bom-header .edit-btn:hover {
+  background: #00C4FF;
+}
+
+.rm-list {
+  list-style-type: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rm-list li {
+  background: #f0f4f8;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: #1a1a1a;
+}
+
+.bom-header strong + span,
+.bom-header strong + b {
+  margin-left: 4px;
+}
+
+.bom-header .state-active {
+  color: #00A86B;
+  font-weight: 600;
+}
+
+.bom-header .state-inactive,
+.bom-header .state-obsolete {
+  color: #c0392b;
+  font-weight: 600;
+}
+
+
+
+/* ===== Search Input & Controls ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+
+.search-input {
+  flex: 1;
+  max-width: 320px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;            /* slate-300 */
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1a1a1a;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.search-input::placeholder {
+  color: #94a3b8;                        /* slate-400 */
+}
+
+.search-input:hover {
+  background: #f8fafc;                   /* slate-50 */
+}
+
+.search-input:focus {
+  border-color: #007ACC;                 /* brand blue */
+  box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.15);
+}
+
+/* Clear (reset) button beside input */
+.clear-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;             /* gray-200 */
+  background: #f1f5f9;                   /* slate-100 */
+  color: #0f172a;                         /* slate-900 */
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.clear-btn:hover:not(:disabled) {
+  background: #e2e8f0;                   /* slate-200 */
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.clear-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Optional: keep input aligned inside BOM blocks */
+.bom-block .search-bar {
+  margin-top: 8px;
+}

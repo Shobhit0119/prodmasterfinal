@@ -1,0 +1,108 @@
+
+<div>
+  <h2>BOM Details for Product: {{ productId() }}</h2>
+
+  <!-- ===================== Active BOMs ===================== -->
+  <section>
+    <h3>Active BOMs</h3>
+    @if (bomsForProduct().length) {
+      <ul>
+        @for (bom of bomsForProduct(); track bom.bomId) {
+          <li class="bom-block">
+            <div class="bom-header">
+              <strong>BOM ID:</strong> {{ bom.bomId }} &nbsp;|&nbsp;
+              <strong>Version:</strong> {{ bom.bomVersion }} &nbsp;|&nbsp;
+              <strong>State:</strong> {{ bom.state }}
+              <!-- Edit button -->
+              <button type="button" class="edit-btn" (click)="openEditBomDialog(bom)">
+                Edit BOM
+              </button>
+            </div>
+
+            <div><strong>Raw Materials:</strong></div>
+            <ul class="rm-list">
+              @for (rmId of bom.rawMaterialIds; track rmId) {
+                <li>{{ materialNameById(rmId) }}</li>
+              }
+            </ul>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>No active BOMs found for this product.</p>
+    }
+  </section>
+
+  <!-- ===================== Obsolete BOMs (Collapsible) ===================== -->
+  <section>
+    <h3>Obsolete BOMs</h3>
+
+    <!-- Collapsible toggle -->
+    <button type="button" class="edit-btn" (click)="toggleObsolete()">
+      {{ showObsolete() ? 'Hide Obsolete BOMs' : 'View Obsolete BOMs' }}
+    </button>
+
+    @if (showObsolete()) {
+
+      <!-- Version-only filter -->
+      <div class="search-bar">
+        <input
+          type="number"
+          class="search-input"
+          placeholder="Filter by version (e.g., 3)"
+          [value]="searchQuery()"
+          (input)="onSearchQueryChange($event)"
+          aria-label="Filter obsolete BOMs by version"
+        />
+        <button
+          type="button"
+          class="clear-btn"
+          (click)="clearSearch()"
+          [disabled]="!searchQuery().trim().length"
+          aria-label="Clear version filter"
+          title="Clear"
+        >
+          ✕
+        </button>
+      </div>
+
+      @if (filteredObsoleteBomsForProduct().length) {
+        <ul>
+          @for (bom of filteredObsoleteBomsForProduct(); track bom.bomId) {
+            <li class="bom-block">
+              <div class="bom-header">
+                <strong>BOM ID:</strong> {{ bom.bomId }} &nbsp;|&nbsp;
+                <strong>Version:</strong> {{ bom.bomVersion }} &nbsp;|&nbsp;
+                <strong>State:</strong> {{ bom.state }}
+                <button
+                  type="button"
+                  class="edit-btn"
+                  (click)="onObseleteBomSelected(bom.bomId)"
+                  [disabled]="isDownloading"
+                >
+                  {{ isDownloading ? 'Downloading…' : 'Download Bom Pdf' }}
+                </button>
+              </div>
+
+              <div><strong>Raw Materials:</strong></div>
+              <ul class="rm-list">
+                @for (rmId of bom.rawMaterialIds; track rmId) {
+                  <li>{{ materialNameById(rmId) }}</li>
+                }
+              </ul>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>
+          No obsolete BOMs
+          @if (searchQuery().trim().length) {
+            with version = <strong>{{ searchQuery() }}</strong>.
+          } @else {
+            for this product.
+          }
+        </p>
+      }
+    }
+  </section>
+</div>
